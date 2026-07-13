@@ -1,0 +1,350 @@
+<?xml version="1.0" ?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro"
+  name="anti_drone">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0 1.7524E-11 0.049015"
+        rpy="0 0 0" />
+      <mass
+        value="52.378" />
+      <inertia
+        ixx="2.2899"
+        ixy="1.979E-16"
+        ixz="-9.8358E-17"
+        iyy="2.2899"
+        iyz="-3.2286E-11"
+        izz="4.4926" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="base_1_link">
+    <inertial>
+      <origin
+        xyz="-2.2204E-16 -2.2204E-16 0.078356"
+        rpy="0 0 0" />
+      <mass
+        value="23.231" />
+      <inertia
+        ixx="3.2126"
+        ixy="-5.1348E-16"
+        ixz="2.3493E-16"
+        iyy="0.35866"
+        iyz="9.9276E-16"
+        izz="3.1867" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_1_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.1"
+      rpy="0 0 0.31416" />
+    <parent
+      link="base_link" />
+    <child
+      link="base_1_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit lower="-${pi}" upper="${pi}" effort="300" velocity="3" />
+  </joint>
+  <link
+    name="base_2_link">
+    <inertial>
+      <origin
+        xyz="4.4409E-16 0 0.024914"
+        rpy="0 0 0" />
+      <mass
+        value="13.637" />
+      <inertia
+        ixx="0.10409"
+        ixy="3.7388E-16"
+        ixz="-2.7756E-17"
+        iyy="0.95487"
+        iyz="5.1082E-17"
+        izz="1.0533" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/base_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_2_joint"
+    type="revolute">
+    <origin
+      xyz="-0.025 0 0.2"
+      rpy="-1.5708 0 -1.5708" />
+    <parent
+      link="base_1_link" />
+    <child
+      link="base_2_link" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-${pi}" upper="${pi}" effort="250" velocity="3" />
+  </joint>
+  <link
+    name="cam_1_link">
+    <inertial>
+      <origin
+        xyz="-2.52238230302737E-11 3.63109542433904E-12 0.00596997538447952"
+        rpy="0 0 0" />
+      <mass
+        value="2.91703256730934" />
+      <inertia
+        ixx="0.0168564459263684"
+        ixy="2.4099955662961E-11"
+        ixz="6.04793125302816E-13"
+        iyy="0.0172426408605818"
+        iyz="-4.07824387735117E-14"
+        izz="0.0186790994547507" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="cam_1_joint"
+    type="fixed">
+    <origin
+      xyz="0.3 0 0.09779"
+      rpy="0 0 0" />
+    <parent
+      link="base_2_link" />
+    <child
+      link="cam_1_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="cam_2_link">
+    <inertial>
+      <origin
+        xyz="-2.52242671194836E-11 3.63087337973411E-12 0.00596997538447952"
+        rpy="0 0 0" />
+      <mass
+        value="2.91703256730934" />
+      <inertia
+        ixx="0.0168564459263684"
+        ixy="2.40999675179732E-11"
+        ixz="6.04788354813257E-13"
+        iyy="0.0172426408605818"
+        iyz="-4.07827301844314E-14"
+        izz="0.0186790994547507" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="cam_2_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.09779"
+      rpy="0 0 0" />
+    <parent
+      link="base_2_link" />
+    <child
+      link="cam_2_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="cam_3_link">
+    <inertial>
+      <origin
+        xyz="-2.52240450748786E-11 3.63109542433904E-12 0.00596997538447958"
+        rpy="0 0 0" />
+      <mass
+        value="2.91703256730934" />
+      <inertia
+        ixx="0.0168564459263683"
+        ixy="2.4099954492952E-11"
+        ixz="6.0478705377065E-13"
+        iyy="0.0172426408605818"
+        iyz="-4.07812916435499E-14"
+        izz="0.0186790994547507" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://anti_drone/meshes/cam_3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="cam_3_joint"
+    type="fixed">
+    <origin
+      xyz="-0.3 0 0.09779"
+      rpy="0 0 0" />
+    <parent
+      link="base_2_link" />
+    <child
+      link="cam_3_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+
+
+  <ros2_control name="GazeboSystem" type="system">
+
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+
+        <joint name="base_1_joint">
+
+            <command_interface name="position"/>
+
+            <state_interface name="position"/>
+
+            <state_interface name="velocity"/>
+
+        </joint>
+        <joint name="base_2_joint">
+
+            <command_interface name="position"/>
+
+            <state_interface name="position"/>
+
+            <state_interface name="velocity"/>
+
+        </joint>
+
+    </ros2_control>
+
+    <gazebo>
+        <plugin
+            filename="gz_ros2_control-system"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+
+            <parameters>$(find anti_drone)/config/controllers.yaml</parameters>
+
+        </plugin>
+    </gazebo>
+    
+</robot>

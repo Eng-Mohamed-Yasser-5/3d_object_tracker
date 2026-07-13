@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+
+joint_position_controller:
+  ros__parameters:
+    joints:
+      - base_1_joint
+      - base_2_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+
+# ros2 topic pub --once /joint_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [-1.57]}"
+
+# ros2 topic pub --once /joint_position_controller/commands std_msgs/msg/Float64MultiArray "{data: [1.57,0.0]}"
