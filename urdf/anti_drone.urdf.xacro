@@ -2,6 +2,8 @@
 
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro"
   name="anti_drone">
+  
+  <xacro:include filename="camera.xacro"/>
   <link
     name="base_link">
     <inertial>
@@ -202,6 +204,12 @@
     <axis
       xyz="0 0 0" />
   </joint>
+  <xacro:camera num="1"></xacro:camera>
+  <joint name="camera_joint_1" type="fixed">
+        <parent link="cam_1_link" />
+        <child link="camera_link_1" />
+        <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2} 0 " />
+  </joint>
   <link
     name="cam_2_link">
     <inertial>
@@ -256,12 +264,12 @@
       xyz="0 0 0" />
   </joint>
 
-  <xacro:include filename="camera.xacro"/>
-  <joint name="camera_joint" type="fixed">
+  <xacro:camera num="2"></xacro:camera>
+  <joint name="camera_joint_2" type="fixed">
         <parent link="cam_2_link" />
-        <child link="camera_link" />
+        <child link="camera_link_2" />
         <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2} 0 " />
-    </joint>
+  </joint>
   <link
     name="cam_3_link">
     <inertial>
@@ -314,6 +322,12 @@
       link="cam_3_link" />
     <axis
       xyz="0 0 0" />
+  </joint>
+  <xacro:camera num="3"></xacro:camera>
+  <joint name="camera_joint_3" type="fixed">
+        <parent link="cam_3_link" />
+        <child link="camera_link_3" />
+        <origin xyz="0 0 0" rpy="${pi/2} ${-pi/2} 0 " />
   </joint>
 
 

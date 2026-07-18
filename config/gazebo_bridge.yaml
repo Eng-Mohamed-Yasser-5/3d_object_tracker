@@ -22,17 +22,42 @@
 #   gz_type_name: "gz.msgs.Twist"
 #   direction: ROS_TO_GZ
 
-- ros_topic_name: "/camera/camera_info"
-  gz_topic_name: "/camera/camera_info"
+- ros_topic_name: "/camera_1/camera_info"
+  gz_topic_name: "/camera_1/camera_info"
   ros_type_name: "sensor_msgs/msg/CameraInfo"
   gz_type_name: "gz.msgs.CameraInfo"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/camera/image_raw"
-  gz_topic_name: "/camera/image_raw"
+- ros_topic_name: "/camera_1/image_raw"
+  gz_topic_name: "/camera_1/image_raw"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
   direction: GZ_TO_ROS
+  
+- ros_topic_name: "/camera_2/camera_info"
+  gz_topic_name: "/camera_2/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera_2/image_raw"
+  gz_topic_name: "/camera_2/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  
+- ros_topic_name: "/camera_3/camera_info"
+  gz_topic_name: "/camera_3/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/camera_3/image_raw"
+  gz_topic_name: "/camera_3/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+  
 
 #============================= cmd_pos for robort arm joints =============================
 

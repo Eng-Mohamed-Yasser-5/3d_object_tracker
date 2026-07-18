@@ -45,7 +45,7 @@ public:
     : Node("camera_node")
     {
         publisher_ = this->create_publisher<geometry_msgs::msg::Point>("/target_prospective", 10);
-        subscription_ = this->create_subscription<sensor_msgs::msg::Image>("/camera/image_raw", 10, std::bind( &CameraNode::imageCallback, this, std::placeholders::_1));
+        subscription_ = this->create_subscription<sensor_msgs::msg::Image>("/camera_2/image_raw", 10, std::bind( &CameraNode::imageCallback, this, std::placeholders::_1));
         RCLCPP_INFO(this->get_logger(), "Node camera run.");
     }
 
