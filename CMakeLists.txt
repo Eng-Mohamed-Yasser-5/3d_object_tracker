@@ -28,6 +28,45 @@ find_package(OpenCV REQUIRED)
 
 find_package(geometry_msgs REQUIRED)
 
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "srv/DetectTarget.srv"
+  DEPENDENCIES
+    sensor_msgs
+    geometry_msgs
+)
+
+ament_export_dependencies(rosidl_default_runtime)
+
+
+
+add_executable(camera_srv src/camera_srv.cpp src/aim_tracker.cpp)
+ament_target_dependencies(camera_srv
+    rclcpp
+    sensor_msgs
+    geometry_msgs
+    cv_bridge
+    OpenCV)
+
+target_link_libraries(camera_srv)
+
+add_executable(camera_cnt src/camera_cnt.cpp)
+ament_target_dependencies(camera_cnt
+    rclcpp
+    sensor_msgs
+    geometry_msgs)
+
+target_link_libraries(camera_cnt)
+
+rosidl_get_typesupport_target(cpp_typesupport_target
+  ${PROJECT_NAME}
+  "rosidl_typesupport_cpp"
+)
+
+target_link_libraries(camera_srv "${cpp_typesupport_target}")
+target_link_libraries(camera_cnt "${cpp_typesupport_target}")
+
 
 # src/aim_tracker.cpp
 add_executable(camera src/camera.cpp src/aim_tracker.cpp)
@@ -43,6 +82,8 @@ ament_target_dependencies(main_brain rclcpp std_msgs geometry_msgs)
 install(TARGETS
   camera
   main_brain
+  camera_srv
+  camera_cnt
   DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
