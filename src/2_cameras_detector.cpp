@@ -70,6 +70,9 @@ private:
 
             auto result2 = get_Prospective(img2,p2);
 
+            RCLCPP_INFO(this->get_logger(), "Camera 1: x=%f, y=%f", result1.first, result1.second);
+            RCLCPP_INFO(this->get_logger(), "Camera 2: x=%f, y=%f", result2.first, result2.second);
+
             geometry_msgs::msg::Point msg;
 
             // هنا ضع معادلة الدمج التي تريدها

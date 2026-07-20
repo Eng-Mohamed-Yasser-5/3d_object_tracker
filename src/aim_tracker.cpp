@@ -221,7 +221,7 @@ int test()
 }
 Point myPoint;
 int isDetected = 0;
-int run(Mat img, bool show_image)
+bool run(Mat img, bool show_image)
 {
     //img = cv::imread()
     // cam.read(img);

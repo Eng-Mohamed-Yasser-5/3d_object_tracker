@@ -60,7 +60,7 @@ private:
             // test_openCV(msg);
             // RCLCPP_INFO(this->get_logger(), std::to_string(TEST_H::test(15)).c_str());
             cv::Mat img = cv_bridge::toCvCopy(msg, "bgr8")->image;
-            int isDetected = AIM_TRACKER_H::run(img, true);
+            bool isDetected = AIM_TRACKER_H::run(img, true);
 
             if(isDetected)
             {

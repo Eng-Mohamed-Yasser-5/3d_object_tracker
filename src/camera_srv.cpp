@@ -26,7 +26,7 @@ private:
         try
         {
             cv::Mat img = cv_bridge::toCvCopy(request->image, "bgr8")->image;
-            int isDetected = AIM_TRACKER_H::run(img);
+            bool isDetected = AIM_TRACKER_H::run(img, true);
 
             if(isDetected)
             {
