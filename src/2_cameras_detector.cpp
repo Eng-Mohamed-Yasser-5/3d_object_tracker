@@ -31,7 +31,7 @@ geometry_msgs::msg::Point get_degree(double x, double y)
 
 void get_3d_point(geometry_msgs::msg::Point cam_1_degree, geometry_msgs::msg::Point cam_2_degree, geometry_msgs::msg::Point& msg)
 {
-    double space_between_cam1_cam3 = 1; // in meters - please change it to your real distance between the two cameras
+    double space_between_cam1_cam3 = 0.6; // in meters - please change it to your real distance between the two cameras - 600 mm is the real num
     constexpr double DEG2RAD = M_PI / 180.0;
 
     //               target     d
