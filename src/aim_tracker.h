@@ -3,7 +3,7 @@
 
 // #include "opencv2/opencv.hpp"
 
-int run(cv::Mat img);
+int run(Mat img, bool show_image);
 
 int test();
 cv::Point2d getPoint();

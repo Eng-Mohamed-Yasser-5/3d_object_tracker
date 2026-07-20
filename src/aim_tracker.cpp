@@ -152,9 +152,9 @@ std::pair<Point, int> findObj(Mat img) {
 	inRange(img_HSV, lower, upper, mask);
 
 	Rect myRect = getContours(mask);
-	imshow("Mask", mask);
+	// imshow("Mask", mask);
 
-	drawOnObject(img, myRect);
+	// drawOnObject(img, myRect);
 
 	Point obj_point = getCenterPoint(myRect);
 	
@@ -221,7 +221,7 @@ int test()
 }
 Point myPoint;
 int isDetected = 0;
-int run(Mat img)
+int run(Mat img, bool show_image)
 {
     //img = cv::imread()
     // cam.read(img);
@@ -236,9 +236,12 @@ int run(Mat img)
 
     // goToTarget(myPoint);
     
-    canvas(img, myPoint);
 
-    imshow("image", img);
+	if(show_image)
+	{
+    	canvas(img, myPoint);
+    	imshow("image", img);
+	}
 
     waitKey(1);
 

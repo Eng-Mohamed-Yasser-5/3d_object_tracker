@@ -29,6 +29,7 @@ find_package(OpenCV REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
 find_package(rosidl_default_generators REQUIRED)
+find_package(message_filters REQUIRED)
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/DetectTarget.srv"
@@ -78,12 +79,23 @@ ament_target_dependencies(main_brain rclcpp std_msgs geometry_msgs)
 # add_executable(controller src/control.cpp)
 # ament_target_dependencies(controller rclcpp std_msgs geometry_msgs)
 
+add_executable(2_cameras_detector src/2_cameras_detector.cpp src/aim_tracker.cpp)
+ament_target_dependencies(2_cameras_detector
+    rclcpp
+    sensor_msgs
+    geometry_msgs
+    cv_bridge
+    image_transport
+    OpenCV
+    message_filters
+)
 
 install(TARGETS
   camera
   main_brain
   camera_srv
   camera_cnt
+  2_cameras_detector
   DESTINATION lib/${PROJECT_NAME})
 
 ament_package()
