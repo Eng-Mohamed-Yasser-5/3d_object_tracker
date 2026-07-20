@@ -55,7 +55,7 @@ void get_3d_point(geometry_msgs::msg::Point cam_1_degree, geometry_msgs::msg::Po
 
     double ad = distance_to_target_ac * sin(theta_x_1);
     double cd = - distance_to_target_ac * cos(theta_x_1);
-    double y = cd; // Y
+    double y = cd + space_between_cam1_cam3 / 2; // Y
 
     double x = ad; // X
 
